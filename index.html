@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apartamenty  – Bałtyk</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header id="header">
+    <div class="header-inner">
+      <div class="logo" id="logo-home" style="cursor:pointer;">
+        <span class="logo-main">Apartamenty</span>
+        <span class="logo-accent">test</span>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="nav">
+        <a href="#" class="nav-link" data-section="about"       data-i18n="nav_about">O nas</a>
+        <a href="#" class="nav-link" data-section="apartments"  data-i18n="nav_apartments">Nasze apartamenty</a>
+        <a href="#" class="nav-link" data-section="attractions" data-i18n="nav_attractions">Atrakcje</a>
+        <a href="#" class="nav-link" data-section="map"         data-i18n="nav_map">Mapa</a>
+        <a href="#" class="nav-link" data-section="contact"     data-i18n="nav_contact">Kontakt</a>
+      </nav>
+
+      <!-- Language switcher -->
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="pl">🇵🇱 PL</button>
+        <button class="lang-btn"        data-lang="en">🇬🇧 EN</button>
+        <button class="lang-btn"        data-lang="ua">🇺🇦 UA</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO (strona główna) -->
+  <div id="page-home" class="page active">
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-badge">🌊 Nad polskim Bałtykiem</div>
+        <h1>Apartamenty<br><span class="hero-accent">test</span></h1>
+        <p data-i18n="hero_sub">Twój wypoczynek nad polskim Bałtykiem</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn-primary hero-nav-btn" data-section="apartments" data-i18n="hero_btn">Zobacz apartamenty</a>
+          <a href="#" class="btn-hero-outline hero-nav-btn" data-section="contact">Zarezerwuj teraz</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-num">4</span>
+            <span class="stat-label">Apartamenty</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-num">100m</span>
+            <span class="stat-label">Do plaży</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-num">365</span>
+            <span class="stat-label">Dni w roku</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-cards">
+          <div class="scroll-card hero-nav-btn" data-section="about">
+            <span class="scroll-card-icon">🏠</span>
+            <span>O nas</span>
+          </div>
+          <div class="scroll-card hero-nav-btn" data-section="apartments">
+            <span class="scroll-card-icon">🛏️</span>
+            <span>Apartamenty</span>
+          </div>
+          <div class="scroll-card hero-nav-btn" data-section="attractions">
+            <span class="scroll-card-icon">🎡</span>
+            <span>Atrakcje</span>
+          </div>
+          <div class="scroll-card hero-nav-btn" data-section="contact">
+            <span class="scroll-card-icon">📞</span>
+            <span>Kontakt</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE: O NAS -->
+  <div id="page-about" class="page">
+    <div class="page-content">
+      <div class="container">
+        <h2 class="section-title" data-i18n="about_title">O nas</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p data-i18n="about_p1">Witamy w <strong>Apartamentach test</strong> – Twoim miejscu wypoczynku nad pięknym polskim Bałtykiem. Oferujemy cztery komfortowe apartamenty, które łączą nowoczesny design z przytulną atmosferą nadmorskiego urlopu.</p>
+            <p data-i18n="about_p2">Nasze apartamenty są idealnym wyborem zarówno dla rodzin z dziećmi, par szukających romantycznego wypoczynku, jak i grup przyjaciół pragnących aktywnie spędzić czas nad morzem.</p>
+            <p data-i18n="about_p3">Każdy apartament jest w pełni wyposażony i gotowy na Twój przyjazd przez cały rok. Zapraszamy!</p>
+          </div>
+          <div class="about-features">
+            <div class="feature-card">
+              <div class="feature-icon">🏖️</div>
+              <h3 data-i18n="feat1_title">Blisko plaży</h3>
+              <p data-i18n="feat1_desc">Kilka minut spaceru do morza</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🏠</div>
+              <h3 data-i18n="feat2_title">4 apartamenty</h3>
+              <p data-i18n="feat2_desc">Różne rozmiary dla każdej grupy</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📅</div>
+              <h3 data-i18n="feat3_title">Cały rok</h3>
+              <p data-i18n="feat3_desc">Otwarci przez cały rok</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">⭐</div>
+              <h3 data-i18n="feat4_title">Wysoki standard</h3>
+              <p data-i18n="feat4_desc">Pełne wyposażenie i komfort</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: NASZE APARTAMENTY -->
+  <div id="page-apartments" class="page">
+    <div class="page-content">
+      <div class="container">
+        <h2 class="section-title" data-i18n="apts_title">Nasze apartamenty</h2>
+        <div class="apartments-grid">
+
+          <div class="apartment-card">
+            <div class="apt-gallery">
+              <div class="apt-img-placeholder"><span data-i18n="photos_soon">📷 Zdjęcia wkrótce</span></div>
+            </div>
+            <div class="apt-info">
+              <h3>Apartament 1 – <em>Bursztyn</em></h3>
+              <p data-i18n="apt1_desc">Przytulny apartament dla 2–4 osób z widokiem na morze. Wyposażony w pełni urządzoną kuchnię, przestronny salon i wygodną sypialnię.</p>
+              <ul class="apt-features">
+                <li data-i18n="apt_guests_24">👥 2–4 osoby</li>
+                <li data-i18n="apt_bed1">🛏️ 1 sypialnia</li>
+                <li data-i18n="apt_kitchen_small">🍳 Aneks kuchenny</li>
+                <li>📶 Wi-Fi</li>
+              </ul>
+              <a href="#" class="btn-secondary hero-nav-btn" data-section="contact" data-i18n="apt_ask">Zapytaj o termin</a>
+            </div>
+          </div>
+
+          <div class="apartment-card">
+            <div class="apt-gallery">
+              <div class="apt-img-placeholder"><span data-i18n="photos_soon">📷 Zdjęcia wkrótce</span></div>
+            </div>
+            <div class="apt-info">
+              <h3>Apartament 2 – <em>Fala</em></h3>
+              <p data-i18n="apt2_desc">Przestronny apartament dla rodzin z dziećmi. Dwie sypialnie, duży salon i w pełni wyposażona kuchnia zapewnią komfort całej rodzinie.</p>
+              <ul class="apt-features">
+                <li data-i18n="apt_guests_46">👥 4–6 osób</li>
+                <li data-i18n="apt_bed2">🛏️ 2 sypialnie</li>
+                <li data-i18n="apt_kitchen_full">🍳 Pełna kuchnia</li>
+                <li>📶 Wi-Fi</li>
+              </ul>
+              <a href="#" class="btn-secondary hero-nav-btn" data-section="contact" data-i18n="apt_ask">Zapytaj o termin</a>
+            </div>
+          </div>
+
+          <div class="apartment-card">
+            <div class="apt-gallery">
+              <div class="apt-img-placeholder"><span data-i18n="photos_soon">📷 Zdjęcia wkrótce</span></div>
+            </div>
+            <div class="apt-info">
+              <h3>Apartament 3 – <em>Mewa</em></h3>
+              <p data-i18n="apt3_desc">Romantyczny apartament dla par. Klimatyczne wnętrze, taras z widokiem i jacuzzi tworzą idealne warunki do relaksu we dwoje.</p>
+              <ul class="apt-features">
+                <li data-i18n="apt_guests_2">👥 2 osoby</li>
+                <li data-i18n="apt_bed1">🛏️ 1 sypialnia</li>
+                <li data-i18n="apt_jacuzzi">🛁 Jacuzzi</li>
+                <li data-i18n="apt_terrace">🌅 Taras</li>
+              </ul>
+              <a href="#" class="btn-secondary hero-nav-btn" data-section="contact" data-i18n="apt_ask">Zapytaj o termin</a>
+            </div>
+          </div>
+
+          <div class="apartment-card">
+            <div class="apt-gallery">
+              <div class="apt-img-placeholder"><span data-i18n="photos_soon">📷 Zdjęcia wkrótce</span></div>
+            </div>
+            <div class="apt-info">
+              <h3>Apartament 4 – <em>Horyzont</em></h3>
+              <p data-i18n="apt4_desc">Największy apartament, idealny dla grup przyjaciół lub dużych rodzin. Trzy sypialnie, duży salon i w pełni wyposażona kuchnia.</p>
+              <ul class="apt-features">
+                <li data-i18n="apt_guests_68">👥 6–8 osób</li>
+                <li data-i18n="apt_bed3">🛏️ 3 sypialnie</li>
+                <li data-i18n="apt_kitchen_full">🍳 Pełna kuchnia</li>
+                <li data-i18n="apt_parking">🅿️ Parking</li>
+              </ul>
+              <a href="#" class="btn-secondary hero-nav-btn" data-section="contact" data-i18n="apt_ask">Zapytaj o termin</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: ATRAKCJE -->
+  <div id="page-attractions" class="page">
+    <div class="page-content">
+      <div class="container">
+        <h2 class="section-title" data-i18n="attr_title">Atrakcje w okolicy</h2>
+        <p class="section-subtitle" data-i18n="attr_sub">Odkryj, co czeka na Ciebie w pobliżu naszych apartamentów</p>
+
+        <div class="attr-tabs">
+          <button class="attr-tab active" data-tab="dzieci"  data-i18n="tab_kids">🧒 Dla dzieci</button>
+          <button class="attr-tab"        data-tab="aktywny" data-i18n="tab_active">🚴 Aktywny wypoczynek</button>
+          <button class="attr-tab"        data-tab="relaks"  data-i18n="tab_relax">🧘 Relaks</button>
+          <button class="attr-tab"        data-tab="zabytki" data-i18n="tab_monuments">🏛️ Zabytki</button>
+        </div>
+
+        <div class="attr-content">
+
+          <div class="attr-panel active" id="tab-dzieci">
+            <div class="attr-grid">
+              <div class="attr-card">
+                <div class="attr-icon">🎡</div>
+                <h4 data-i18n="k1_title">Wesołe miasteczko</h4>
+                <p data-i18n="k1_desc">Karuzele, kolejki i mnóstwo zabawy dla najmłodszych. Idealne miejsce na rodzinne popołudnie.</p>
+              </div>
+              <div class="attr-card">
+                <div class="attr-icon">🏖️</div>
+                <h4 data-i18n="k2_title">Plaża z ratownikiem</h4>
+                <p data-i18n="k2_desc">Bezpieczna, strzeżona plaża z płytką wodą – idealna dla dzieci w każdym wieku.</p>
+              </div>
+              <div class="attr-card">
+                <div class="attr-icon">🐟</div>
+                <h4 data-i18n="k3_title">Akwarium morskie</h4>
+                <p data-i18n="k3_desc">Fascynujące akwarium z bałtyckimi rybami i innymi morskimi stworzeniami.</p>
+              </div>
+              <div class="attr-card">
+                <div class="attr-icon">⛵</div>
+                <h4 data-i18n="k4_title">Rejs statkiem</h4>
+                <p data-i18n="k4_desc">Krótkie rejsy po zatoce – dzieci uwielbiają obserwować mewy i foki!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="attr-panel" id="tab-aktywny">
+            <div class="attr-grid">
+              <div class="attr-card">
+                <div class="attr-icon">🚴</div>
+                <h4 data-i18n="a1_title">Trasy rowerowe</h4>
+                <p data-i18n="a1_desc">Dziesiątki kilometrów tras rowerowych wzdłuż wybrzeża i przez lasy.</p>
+              </div>
+              <div class="attr-card">
+                <div class="attr-icon">🏄</div>
+                <h4 data-i18n="a2_title">Windsurfing i kitesurfing</h4>
+                <p data-i18n="a2_desc">Szkoły i wypożyczalnie sprzętu dla początkujących i zaawansowanych.</p>
+              </div>
+              <div class="attr-card">
+                <div class="attr-icon">🎣</div>
+                <h4 data-i18n="a3_title">Wędkarstwo</h4>
+                <p data-i18n="a3_desc">Łowienie ryb z brzegu lub na łódce – idealne dla miłośników ciszy i natury.</p>
+              </div>
+              <div class="attr-card">
+                <div class="attr-icon">🥾</div>
+                <h4 data-i18n="a4_title">Szlaki piesze</h4>
+                <p data-i18n="a4_desc">Malownicze szlaki przez wydmy, lasy i klify z pięknymi widokami na morze.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="attr-panel" id="tab-relaks">
+            <div class="attr-grid">
+              <div class="attr-card">
+                <div class="attr-icon">🧖</div>
+                <h4 data-i18n="r1_title">SPA &amp; Wellness</h4>
+                <p data-i18n="r1_desc">Lokalne centra SPA oferujące masaże, sauny i zabiegi relaksacyjne.</p>
+              </div>
+              <div class="attr-card">
+                <div class="attr-icon">🌅</div>
+                <h4 data-i18n="r2_title">Zachody słońca</h4>
+                <p data-i18n="r2_desc">Niezapomniane zachody słońca nad Bałtykiem – najlepszy relaks bez kosztów.</p>
+              </div>
+              <div class="attr-card">
+                <div class="attr-icon">☕</div>
+                <h4 data-i18n="r3_title">Kawiarnie i restauracje</h4>
+                <p data-i18n="r3_desc">Urokliwe kawiarnie i restauracje serwujące świeże ryby i lokalne specjały.</p>
+              </div>
+              <div class="attr-card">
+                <div class="attr-icon">🌲</div>
+                <h4 data-i18n="r4_title">Spacery po lesie</h4>
+                <p data-i18n="r4_desc">Sosnowe lasy tuż przy plaży – idealne na poranne spacery i oddychanie świeżym powietrzem.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="attr-panel" id="tab-zabytki">
+            <div class="attr-grid">
+              <div class="attr-card">
+                <div class="attr-icon">⚓</div>
+                <h4 data-i18n="m1_title">Stare Miasto</h4>
+                <p data-i18n="m1_desc">Historyczne centrum z zabytkowymi kamienicami, kościołami i muzeum regionalnym.</p>
+              </div>
+              <div class="attr-card">
+                <div class="attr-icon">🏰</div>
+                <h4 data-i18n="m2_title">Zamek krzyżacki</h4>
+                <p data-i18n="m2_desc">Imponujące ruiny zamku z XIV wieku z panoramicznym widokiem na okolicę.</p>
+              </div>
+              <div class="attr-card">
+                <div class="attr-icon">🗼</div>
+                <h4 data-i18n="m3_title">Latarnia morska</h4>
+                <p data-i18n="m3_desc">Historyczna latarnia morska z możliwością wejścia na szczyt i podziwiania widoków.</p>
+              </div>
+              <div class="attr-card">
+                <div class="attr-icon">⛪</div>
+                <h4 data-i18n="m4_title">Kościół gotycki</h4>
+                <p data-i18n="m4_desc">Zabytkowy kościół gotycki z pięknymi witrażami i bogatą historią regionu.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: MAPA -->
+  <div id="page-map" class="page">
+    <div class="page-content">
+      <div class="container">
+        <h2 class="section-title" data-i18n="map_title">Mapa</h2>
+        <p class="section-subtitle" data-i18n="map_sub">Znajdź nasze apartamenty i pobliskie atrakcje na mapie wybrzeża</p>
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-dot apt-dot"></span> <span data-i18n="legend_apts">Apartamenty</span></span>
+          <span class="legend-item"><span class="legend-dot attr-dot"></span> <span data-i18n="legend_attr">Atrakcje</span></span>
+        </div>
+        <div id="leaflet-map"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: KONTAKT -->
+  <div id="page-contact" class="page">
+    <div class="page-content">
+      <div class="container">
+        <h2 class="section-title" data-i18n="contact_title">Kontakt</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3 data-i18n="contact_reach">Skontaktuj się z nami</h3>
+            <div class="contact-item">
+              <span class="contact-icon">📞</span>
+              <div>
+                <strong data-i18n="contact_phone">Telefon</strong>
+                <p>+48 XXX XXX XXX</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <div>
+                <strong>E-mail</strong>
+                <p>kontakt@apartamenty-test.pl</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📍</span>
+              <div>
+                <strong data-i18n="contact_address">Adres</strong>
+                <p>ul. Przykładowa 1<br />Miejscowość, Polska</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">🕐</span>
+              <div>
+                <strong data-i18n="contact_hours">Godziny kontaktu</strong>
+                <p data-i18n="contact_hours_val">Pon–Pt: 9:00–20:00<br />Sob–Nd: 10:00–18:00</p>
+              </div>
+            </div>
+            <div class="social-links">
+              <a href="https://www.facebook.com" target="_blank" class="social-btn">📘 Facebook</a>
+              <a href="https://www.instagram.com" target="_blank" class="social-btn">📸 Instagram</a>
+            </div>
+          </div>
+          <div class="contact-form-wrap">
+            <h3 data-i18n="form_title">Wyślij wiadomość</h3>
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <label for="name" data-i18n="form_name">Imię i nazwisko</label>
+                <input type="text" id="name" data-i18n-placeholder="form_name_ph" placeholder="Jan Kowalski" required />
+              </div>
+              <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="jan@example.com" required />
+              </div>
+              <div class="form-group">
+                <label for="phone" data-i18n="form_phone">Telefon (opcjonalnie)</label>
+                <input type="tel" id="phone" placeholder="+48 XXX XXX XXX" />
+              </div>
+              <div class="form-group">
+                <label for="apartment" data-i18n="form_apt">Apartament</label>
+                <select id="apartment">
+                  <option value="" data-i18n="form_apt_choose">-- Wybierz apartament --</option>
+                  <option>Apartament 1 – Bursztyn</option>
+                  <option>Apartament 2 – Fala</option>
+                  <option>Apartament 3 – Mewa</option>
+                  <option>Apartament 4 – Horyzont</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="checkin" data-i18n="form_checkin">Przyjazd</label>
+                  <input type="date" id="checkin" />
+                </div>
+                <div class="form-group">
+                  <label for="checkout" data-i18n="form_checkout">Wyjazd</label>
+                  <input type="date" id="checkout" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="message" data-i18n="form_msg">Wiadomość</label>
+                <textarea id="message" rows="4" data-i18n-placeholder="form_msg_ph" placeholder="Napisz do nas..."></textarea>
+              </div>
+              <button type="submit" class="btn-primary full-width" data-i18n="form_send">Wyślij wiadomość</button>
+              <p class="form-note" id="formNote"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <span class="logo-main">Apartamenty</span>
+          <span class="logo-accent">test</span>
+        </div>
+        <p data-i18n="footer_copy">© 2025 Apartamenty test. Wszelkie prawa zastrzeżone.</p>
+        <p>Bałtyk, Polska</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="emailjs-config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
